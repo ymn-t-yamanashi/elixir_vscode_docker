@@ -1,0 +1,16 @@
+services:
+  code-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: code-server
+    ports:
+      - "8080:8080"
+      - "4000:4000"
+    volumes:
+      - "./config:/home/coder/.config"   # 設定や拡張機能の保存先
+      - "./project:/home/coder/project" # ソースコードの保存先
+    environment:
+      - PASSWORD=1111           # ログイン時のパスワード（自由に変更）
+      - TZ=Asia/Tokyo
+    restart: unless-stopped
